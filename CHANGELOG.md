@@ -3,3 +3,4 @@
 - feat: implement tenant-scoped authentication with NextAuth
 - feat: add inventory CRUD API routes with tenant isolation
 - feat: build inventory list and part detail pages
+- feat: implement stock adjustment widget with movement history
