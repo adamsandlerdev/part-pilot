@@ -4,3 +4,4 @@
 - feat: add inventory CRUD API routes with tenant isolation
 - feat: build inventory list and part detail pages
 - feat: implement stock adjustment widget with movement history
+- feat: add customer model and CRM list view
