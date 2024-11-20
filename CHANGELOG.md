@@ -5,3 +5,4 @@
 - feat: build inventory list and part detail pages
 - feat: implement stock adjustment widget with movement history
 - feat: add customer model and CRM list view
+- feat: build customer detail page with vehicle tracking
