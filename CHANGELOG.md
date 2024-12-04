@@ -6,3 +6,4 @@
 - feat: implement stock adjustment widget with movement history
 - feat: add customer model and CRM list view
 - feat: build customer detail page with vehicle tracking
+- feat: implement sales order creation and line items
