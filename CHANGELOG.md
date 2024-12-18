@@ -7,3 +7,4 @@
 - feat: add customer model and CRM list view
 - feat: build customer detail page with vehicle tracking
 - feat: implement sales order creation and line items
+- fix: stock deduction is now atomic on order confirmation
