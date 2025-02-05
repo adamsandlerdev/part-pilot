@@ -9,3 +9,4 @@
 - feat: implement sales order creation and line items
 - fix: stock deduction is now atomic on order confirmation
 - feat: add purchase order model and supplier linking
+- feat: implement PO received flow to auto-increase inventory
