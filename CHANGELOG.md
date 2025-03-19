@@ -10,3 +10,4 @@
 - fix: stock deduction is now atomic on order confirmation
 - feat: add purchase order model and supplier linking
 - feat: implement PO received flow to auto-increase inventory
+- feat: add role-based access control for owner, admin, staff
