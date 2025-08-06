@@ -12,3 +12,4 @@
 - feat: implement PO received flow to auto-increase inventory
 - feat: add role-based access control for owner, admin, staff
 - chore: add seed script with demo multi-tenant data
+- feat: add supplier management pages with part linking
