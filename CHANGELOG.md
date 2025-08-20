@@ -13,3 +13,4 @@
 - feat: add role-based access control for owner, admin, staff
 - chore: add seed script with demo multi-tenant data
 - feat: add supplier management pages with part linking
+- fix: cancelled confirmed orders now restore stock correctly
