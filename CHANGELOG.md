@@ -14,3 +14,4 @@
 - chore: add seed script with demo multi-tenant data
 - feat: add supplier management pages with part linking
 - fix: cancelled confirmed orders now restore stock correctly
+- feat: implement team invite via email token flow
