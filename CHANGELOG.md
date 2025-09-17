@@ -15,3 +15,4 @@
 - feat: add supplier management pages with part linking
 - fix: cancelled confirmed orders now restore stock correctly
 - feat: implement team invite via email token flow
+- feat: build dashboard with stock alert and low-stock summary
