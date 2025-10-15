@@ -17,3 +17,4 @@
 - feat: implement team invite via email token flow
 - feat: build dashboard with stock alert and low-stock summary
 - fix: tenant ID is always sourced from server session, never client
+- feat: add low-stock threshold and reorder alert banner
