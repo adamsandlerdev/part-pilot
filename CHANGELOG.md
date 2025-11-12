@@ -19,3 +19,4 @@
 - fix: tenant ID is always sourced from server session, never client
 - feat: add low-stock threshold and reorder alert banner
 - fix: prevent negative stock on concurrent order confirmations
+- refactor: extract tenant scope helper into lib/tenant.ts
