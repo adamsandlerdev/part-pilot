@@ -20,3 +20,4 @@
 - feat: add low-stock threshold and reorder alert banner
 - fix: prevent negative stock on concurrent order confirmations
 - refactor: extract tenant scope helper into lib/tenant.ts
+- feat: add activity feed to customer detail page
