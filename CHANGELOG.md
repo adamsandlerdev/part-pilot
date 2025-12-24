@@ -22,3 +22,4 @@
 - refactor: extract tenant scope helper into lib/tenant.ts
 - feat: add activity feed to customer detail page
 - docs: document business rules and tenant isolation model
+- chore: update Next.js to latest patch and rebuild lockfile
