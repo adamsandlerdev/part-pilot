@@ -24,3 +24,4 @@
 - docs: document business rules and tenant isolation model
 - chore: update Next.js to latest patch and rebuild lockfile
 - feat: add search and filter to inventory list page
+- fix: order total recomputed server-side on every save
