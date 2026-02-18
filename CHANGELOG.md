@@ -26,3 +26,4 @@
 - feat: add search and filter to inventory list page
 - fix: order total recomputed server-side on every save
 - feat: add discount and tax fields to sales order form
+- feat: add pagination to inventory and order list pages
