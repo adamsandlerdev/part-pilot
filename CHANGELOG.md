@@ -37,3 +37,4 @@
 - feat: add bulk stock adjustment from CSV upload
 - fix: staff role can no longer access supplier management routes
 - feat: add supplier contact details and notes field
+- chore: cut develop branch for v2.0 feature cycle
