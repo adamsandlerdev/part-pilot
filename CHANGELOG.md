@@ -29,3 +29,4 @@
 - feat: add pagination to inventory and order list pages
 - fix: archived parts excluded from new order line item picker
 - refactor: consolidate Prisma client into singleton lib/prisma.ts
+- feat: add vehicle note and service history to customer page
