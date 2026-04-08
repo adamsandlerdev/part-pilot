@@ -41,3 +41,4 @@
 - feat: add multi-currency support skeleton on develop
 - feat: add reporting dashboard prototype
 - fix: reporting totals respect tenant scope correctly
+- feat: redesign CRM with timeline-first layout
