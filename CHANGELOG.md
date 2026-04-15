@@ -30,3 +30,4 @@
 - fix: archived parts excluded from new order line item picker
 - refactor: consolidate Prisma client into singleton lib/prisma.ts
 - feat: add vehicle note and service history to customer page
+- chore: migrate to Prisma 6 and update migration files
