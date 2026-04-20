@@ -42,3 +42,4 @@
 - feat: add reporting dashboard prototype
 - fix: reporting totals respect tenant scope correctly
 - feat: redesign CRM with timeline-first layout
+- feat: add customer satisfaction score tracking
