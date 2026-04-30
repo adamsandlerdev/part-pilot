@@ -40,3 +40,4 @@
 - refactor: move validation schemas to lib/validations directory
 - feat: add order status timeline to order detail page
 - fix: resolve edge case in stock restoration on partial cancellation
+- chore: bump version to 2.0.0 in package.json
