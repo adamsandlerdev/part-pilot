@@ -42,3 +42,4 @@
 - fix: resolve edge case in stock restoration on partial cancellation
 - chore: bump version to 2.0.0 in package.json
 - fix: final regression fixes before v2.0 release
+- docs: update CHANGELOG for v2.0 release notes
