@@ -43,3 +43,4 @@
 - fix: reporting totals respect tenant scope correctly
 - feat: redesign CRM with timeline-first layout
 - feat: add customer satisfaction score tracking
+- fix: timeline entries sorted by date descending
