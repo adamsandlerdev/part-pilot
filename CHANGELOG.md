@@ -32,3 +32,4 @@
 - feat: add vehicle note and service history to customer page
 - chore: migrate to Prisma 6 and update migration files
 - fix: invite token now expires after 48 hours
+- feat: add export to CSV for inventory and order lists
