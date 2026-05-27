@@ -33,3 +33,4 @@
 - chore: migrate to Prisma 6 and update migration files
 - fix: invite token now expires after 48 hours
 - feat: add export to CSV for inventory and order lists
+- perf: add database indexes on tenant and status columns
