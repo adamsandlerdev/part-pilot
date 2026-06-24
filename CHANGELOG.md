@@ -35,3 +35,4 @@
 - feat: add export to CSV for inventory and order lists
 - perf: add database indexes on tenant and status columns
 - feat: add bulk stock adjustment from CSV upload
+- fix: staff role can no longer access supplier management routes
