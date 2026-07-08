@@ -36,3 +36,4 @@
 - perf: add database indexes on tenant and status columns
 - feat: add bulk stock adjustment from CSV upload
 - fix: staff role can no longer access supplier management routes
+- feat: add supplier contact details and notes field
