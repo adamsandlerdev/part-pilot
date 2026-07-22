@@ -37,3 +37,4 @@
 - feat: add bulk stock adjustment from CSV upload
 - fix: staff role can no longer access supplier management routes
 - feat: add supplier contact details and notes field
+- refactor: move validation schemas to lib/validations directory
