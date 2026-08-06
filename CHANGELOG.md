@@ -40,3 +40,4 @@
 - refactor: move validation schemas to lib/validations directory
 - feat: add order status timeline to order detail page
 - fix: resolve edge case in stock restoration on partial cancellation
+- chore: add Prettier config and format codebase
