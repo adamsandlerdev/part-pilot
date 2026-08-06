@@ -42,3 +42,4 @@
 - feat: add reporting dashboard prototype
 - fix: reporting totals respect tenant scope correctly
 - chore: rebase develop onto latest main
+- feat: add bulk order status update via checkbox selection
