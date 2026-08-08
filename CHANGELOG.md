@@ -41,3 +41,4 @@
 - feat: add order status timeline to order detail page
 - fix: resolve edge case in stock restoration on partial cancellation
 - chore: add Prettier config and format codebase
+- feat: add customer notes and call log section to CRM
