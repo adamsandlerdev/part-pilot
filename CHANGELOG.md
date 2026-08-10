@@ -42,3 +42,4 @@
 - fix: resolve edge case in stock restoration on partial cancellation
 - chore: add Prettier config and format codebase
 - feat: add customer notes and call log section to CRM
+- docs: update README with Docker-only setup instructions
