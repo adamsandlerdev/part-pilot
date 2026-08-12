@@ -44,3 +44,4 @@
 - feat: add customer notes and call log section to CRM
 - docs: update README with Docker-only setup instructions
 - feat: add part image upload to inventory form
+- fix: search query now case-insensitive across all list views
