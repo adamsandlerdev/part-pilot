@@ -45,3 +45,4 @@
 - docs: update README with Docker-only setup instructions
 - feat: add part image upload to inventory form
 - fix: search query now case-insensitive across all list views
+- feat: add dashboard metric cards for monthly revenue and orders
