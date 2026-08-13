@@ -1,0 +1,351 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users            User[]
+  invitations      Invitation[]
+  parts            Part[]
+  stockMovements   StockMovement[]
+  suppliers        Supplier[]
+  customers        Customer[]
+  vehicles         Vehicle[]
+  customerActivity CustomerActivity[]
+  salesOrders      SalesOrder[]
+  purchaseOrders   PurchaseOrder[]
+  auditLogs        AuditLog[]
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+model User {
+  id             String   @id @default(cuid())
+  tenantId       String
+  email          String
+  hashedPassword String
+  name           String
+  role           UserRole @default(STAFF)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tenant           Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdParts     Part[]             @relation("PartCreatedBy")
+  stockMovements   StockMovement[]
+  customerActivity CustomerActivity[]
+  salesOrders      SalesOrder[]
+  purchaseOrders   PurchaseOrder[]
+  auditLogs        AuditLog[]
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+}
+
+model Invitation {
+  id        String           @id @default(cuid())
+  tenantId  String
+  email     String
+  role      UserRole         @default(STAFF)
+  token     String           @unique @default(cuid())
+  status    InvitationStatus @default(PENDING)
+  expiresAt DateTime
+  createdAt DateTime         @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([token])
+}
+
+model Part {
+  id                 String   @id @default(cuid())
+  tenantId           String
+  sku                String
+  name               String
+  description        String?
+  category           String?
+  brand              String?
+  unit               String   @default("each")
+  costPrice          Decimal  @db.Decimal(10, 2)
+  sellingPrice       Decimal  @db.Decimal(10, 2)
+  stockQty           Int      @default(0)
+  reorderLevel       Int      @default(5)
+  location           String?
+  supplierId         String?
+  compatibleVehicles String?
+  isActive           Boolean  @default(true)
+  createdById        String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  tenant             Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  supplier           Supplier?           @relation(fields: [supplierId], references: [id])
+  createdBy          User                @relation("PartCreatedBy", fields: [createdById], references: [id])
+  stockMovements     StockMovement[]
+  salesOrderItems    SalesOrderItem[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  @@unique([tenantId, sku])
+  @@index([tenantId])
+  @@index([tenantId, supplierId])
+}
+
+enum MovementType {
+  PURCHASE
+  SALE
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+  RETURN_IN
+  RETURN_OUT
+  SALE_CANCEL
+}
+
+model StockMovement {
+  id            String       @id @default(cuid())
+  tenantId      String
+  partId        String
+  userId        String
+  type          MovementType
+  qty           Int
+  qtyBefore     Int
+  qtyAfter      Int
+  referenceType String?
+  referenceId   String?
+  note          String?
+  createdAt     DateTime     @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  part   Part   @relation(fields: [partId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([tenantId])
+  @@index([tenantId, partId])
+  @@index([referenceId])
+}
+
+model Supplier {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String
+  contactName String?
+  email       String?
+  phone       String?
+  address     String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  parts          Part[]
+  purchaseOrders PurchaseOrder[]
+
+  @@index([tenantId])
+}
+
+enum CustomerStatus {
+  LEAD
+  CUSTOMER
+  INACTIVE
+}
+
+model Customer {
+  id        String         @id @default(cuid())
+  tenantId  String
+  name      String
+  email     String?
+  phone     String?
+  address   String?
+  notes     String?
+  status    CustomerStatus @default(LEAD)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  tenant      Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  vehicles    Vehicle[]
+  activity    CustomerActivity[]
+  salesOrders SalesOrder[]
+
+  @@index([tenantId])
+}
+
+model Vehicle {
+  id           String   @id @default(cuid())
+  tenantId     String
+  customerId   String
+  make         String
+  model        String
+  year         Int
+  registration String?
+  vin          String?
+  mileage      Int?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, customerId])
+}
+
+enum ActivityType {
+  NOTE
+  CALL
+  EMAIL
+  SALE
+  VISIT
+}
+
+model CustomerActivity {
+  id         String       @id @default(cuid())
+  tenantId   String
+  customerId String
+  userId     String
+  type       ActivityType @default(NOTE)
+  subject    String?
+  body       String
+  createdAt  DateTime     @default(now())
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id])
+
+  @@index([tenantId, customerId])
+}
+
+enum SalesOrderStatus {
+  DRAFT
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model SalesOrder {
+  id          String           @id @default(cuid())
+  tenantId    String
+  customerId  String?
+  vehicleId   String?
+  userId      String
+  orderNumber String
+  status      SalesOrderStatus @default(DRAFT)
+  notes       String?
+  discount    Decimal          @default(0) @db.Decimal(10, 2)
+  subtotal    Decimal          @default(0) @db.Decimal(10, 2)
+  tax         Decimal          @default(0) @db.Decimal(10, 2)
+  total       Decimal          @default(0) @db.Decimal(10, 2)
+  confirmedAt DateTime?
+  completedAt DateTime?
+  cancelledAt DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer Customer?        @relation(fields: [customerId], references: [id])
+  user     User             @relation(fields: [userId], references: [id])
+  items    SalesOrderItem[]
+
+  @@unique([tenantId, orderNumber])
+  @@index([tenantId])
+  @@index([tenantId, customerId])
+}
+
+model SalesOrderItem {
+  id           String  @id @default(cuid())
+  salesOrderId String
+  partId       String
+  qty          Int
+  unitPrice    Decimal @db.Decimal(10, 2)
+  discount     Decimal @default(0) @db.Decimal(10, 2)
+  lineTotal    Decimal @db.Decimal(10, 2)
+
+  salesOrder SalesOrder @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
+  part       Part       @relation(fields: [partId], references: [id])
+
+  @@index([salesOrderId])
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+model PurchaseOrder {
+  id          String              @id @default(cuid())
+  tenantId    String
+  supplierId  String?
+  userId      String
+  orderNumber String
+  status      PurchaseOrderStatus @default(DRAFT)
+  notes       String?
+  subtotal    Decimal             @default(0) @db.Decimal(10, 2)
+  tax         Decimal             @default(0) @db.Decimal(10, 2)
+  total       Decimal             @default(0) @db.Decimal(10, 2)
+  orderedAt   DateTime?
+  receivedAt  DateTime?
+  cancelledAt DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  tenant   Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  supplier Supplier?           @relation(fields: [supplierId], references: [id])
+  user     User                @relation(fields: [userId], references: [id])
+  items    PurchaseOrderItem[]
+
+  @@unique([tenantId, orderNumber])
+  @@index([tenantId])
+}
+
+model PurchaseOrderItem {
+  id              String  @id @default(cuid())
+  purchaseOrderId String
+  partId          String
+  qty             Int
+  unitCost        Decimal @db.Decimal(10, 2)
+  lineTotal       Decimal @db.Decimal(10, 2)
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  part          Part          @relation(fields: [partId], references: [id])
+
+  @@index([purchaseOrderId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([tenantId])
+  @@index([tenantId, entityType, entityId])
+}
